@@ -20,7 +20,7 @@
     text-shadow: 0 0 20px #ffbf00;
   }
 
-  p { font-size: 1.2em; color: #ffd966; }
+  p { font-size: 1.1em; color: #ffd966; margin-bottom: 30px; }
 
   /* 🌕 Mặt trăng */
   .moon {
@@ -62,22 +62,22 @@
     50% { transform: translateY(-5px) rotate(-1deg); }
   }
 
-  /* 🏮 Đèn lồng bên phải */
+  /* 🏮 Đèn lồng góc phải */
   .lantern1, .lantern2 {
     position: absolute;
     right: 60px;
-    width: 100px; height: 100px;
+    width: 80px; height: 80px;
     text-align: center;
-    line-height: 100px;
-    font-size: 80px;
+    line-height: 80px;
+    font-size: 60px;
     animation: sway 4s ease-in-out infinite;
     transform-origin: top center;
     z-index: 10;
     cursor: pointer;
     transition: filter 0.3s;
   }
-  .lantern1 { top: 200px; }
-  .lantern2 { top: 340px; animation-delay: -2s; }
+  .lantern1 { top: 180px; }
+  .lantern2 { top: 300px; animation-delay: -2s; }
 
   .lit {
     filter: drop-shadow(0 0 25px #ffc400)
@@ -116,7 +116,7 @@
     to { transform: translateX(-50%) scale(1.2); opacity: 0.7; }
   }
 
-  /* 💌 Hộp lời chúc */
+  /* 💌 Lời chúc */
   .wish-box {
     position: fixed;
     top: 50%; left: 50%;
@@ -125,16 +125,15 @@
     border: 3px solid #ffd966;
     box-shadow: 0 0 25px #ffeb8a;
     border-radius: 15px;
-    padding: 25px 40px;
+    padding: 20px 30px;
     color: #222;
     font-family: "Segoe Script", cursive;
-    font-size: 1.4em;
-    max-width: 80%;
+    font-size: 1.2em;
+    max-width: 85%;
     text-align: center;
     animation: fadein 0.3s ease-out, fadeout 4s ease forwards;
     z-index: 9999;
   }
-
   .wish-text span {
     opacity: 0;
     animation: typein 0.04s forwards;
@@ -152,17 +151,49 @@
   /* 🎵 Nút nhạc */
   #music-btn {
     position: fixed;
-    bottom: 20px; right: 20px;
+    bottom: 15px; right: 15px;
     background: rgba(255, 215, 100, 0.8);
     border: none; border-radius: 50%;
-    width: 60px; height: 60px;
-    font-size: 1.5em; color: #663300;
+    width: 55px; height: 55px;
+    font-size: 1.4em; color: #663300;
     cursor: pointer;
     box-shadow: 0 0 15px #ffd966;
     transition: transform 0.3s;
     z-index: 10000;
   }
   #music-btn:hover { transform: scale(1.1); }
+
+  /* 📱 Responsive cho mobile */
+  @media (max-width: 768px) {
+    h1 { font-size: 1.5em; margin-top: 20px; }
+    p { font-size: 1em; }
+
+    .moon {
+      width: 200px; height: 200px;
+      left: -60px; top: -40px;
+      box-shadow: 0 0 60px 25px #fff4a3;
+    }
+
+    .chang-e {
+      width: 65vw;
+      bottom: 60px;
+      left: 10px;
+      filter: drop-shadow(0 0 20px rgba(255,230,190,0.6));
+    }
+
+    .lantern1, .lantern2 {
+      right: 20px;
+      width: 60px; height: 60px;
+      line-height: 60px;
+      font-size: 45px;
+    }
+    .lantern1 { top: 140px; }
+    .lantern2 { top: 220px; }
+
+    .wish-box { font-size: 1em; padding: 15px 20px; }
+
+    #music-btn { width: 50px; height: 50px; font-size: 1.2em; }
+  }
 </style>
 </head>
 <body>
@@ -200,7 +231,7 @@ document.addEventListener('DOMContentLoaded', () => {
     else { music.pause(); musicBtn.textContent = "🎵"; }
   });
 
-  // 🏮 Đèn cố định
+  // 🏮 Đèn lồng cố định
   document.querySelectorAll('.lantern1, .lantern2').forEach(lantern => {
     lantern.addEventListener('click', () => {
       lantern.classList.toggle('lit');
@@ -209,7 +240,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 💌 Hiển thị lời chúc
+  // 💌 Lời chúc
   function showWishBox() {
     const text = wishes[wishIndex];
     wishIndex = (wishIndex + 1) % wishes.length;
@@ -229,7 +260,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => box.remove(), 4500);
   }
 
-  // 🎐 Đèn trời (có thể click)
+  // 🎐 Đèn trời nhiều kích cỡ
   function createLantern(sizeRatio, appearInterval, count, duration, immediate = false) {
     const create = () => {
       for (let i = 0; i < count; i++) {
@@ -248,7 +279,6 @@ document.addEventListener('DOMContentLoaded', () => {
         flame.style.height = (h / 5) + 'px';
         lantern.appendChild(flame);
 
-        // 💡 Thêm click cho đèn trời
         lantern.addEventListener('click', () => {
           showWishBox();
           if (music.paused) { music.play(); musicBtn.textContent = "🔊"; }
