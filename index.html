@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chào Mừng Trung Thu — Lê Hà My</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    overflow: hidden;
+    background: radial-gradient(ellipse at bottom, #0b0d17 0%, #090a0f 100%);
+    font-family: 'Segoe UI', sans-serif;
+    color: white; text-align: center;
+  }
+
+  h1 {
+    margin-top: 40px;
+    font-size: 2.2em;
+    color: #ffe37f;
+    text-shadow: 0 0 20px #ffbf00;
+  }
+
+  p { font-size: 1.2em; color: #ffd966; }
+
+  /* 🌕 Mặt trăng */
+  .moon {
+    position: absolute;
+    top: -60px; left: -180px;
+    width: 450px; height: 450px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #fff8cc, #ffe066 70%, #e6b800);
+    box-shadow: 0 0 120px 50px #fff4a3;
+    animation: moon-glow 6s ease-in-out infinite alternate;
+    z-index: 3;
+  }
+  @keyframes moon-glow {
+    from { box-shadow: 0 0 80px 30px #ffec8a; }
+    to { box-shadow: 0 0 150px 60px #fff9b0; }
+  }
+
+  /* 🧚‍♀️ Chị Hằng */
+  .chang-e {
+    position: absolute;
+    bottom: 120px;
+    left: 40px;
+    width: 520px;
+    aspect-ratio: 1100/700;
+    background: url('ch.jpg') no-repeat center/contain;
+    opacity: 0.95;
+    filter: drop-shadow(0 0 35px rgba(255, 230, 190, 0.7))
+            brightness(1.1) contrast(1.05);
+    animation: appear 3s ease-out forwards, sway 8s ease-in-out infinite;
+    z-index: 6;
+    pointer-events: none;
+  }
+  @keyframes appear {
+    from { opacity: 0; transform: translateY(60px) scale(0.95); }
+    to { opacity: 0.95; transform: translateY(0) scale(1); }
+  }
+  @keyframes sway {
+    0%,100% { transform: translateY(0) rotate(1deg); }
+    50% { transform: translateY(-5px) rotate(-1deg); }
+  }
+
+  /* 🏮 Đèn lồng bên phải */
+  .lantern1, .lantern2 {
+    position: absolute;
+    right: 60px;
+    width: 100px; height: 100px;
+    text-align: center;
+    line-height: 100px;
+    font-size: 80px;
+    animation: sway 4s ease-in-out infinite;
+    transform-origin: top center;
+    z-index: 10;
+    cursor: pointer;
+    transition: filter 0.3s;
+  }
+  .lantern1 { top: 200px; }
+  .lantern2 { top: 340px; animation-delay: -2s; }
+
+  .lit {
+    filter: drop-shadow(0 0 25px #ffc400)
+            drop-shadow(0 0 15px #ff8c00)
+            brightness(1.3);
+  }
+
+  /* 🎐 Đèn trời */
+  .sky-lantern {
+    position: absolute;
+    bottom: -100px;
+    background: radial-gradient(ellipse at bottom, #ffcc66 0%, #cc6600 80%);
+    border-radius: 20% 20% 10% 10%;
+    opacity: 0.85;
+    animation: float-up linear forwards;
+    box-shadow: 0 0 10px #ffb84d;
+    z-index: 4;
+    cursor: pointer;
+  }
+  @keyframes float-up {
+    from { transform: translateY(0); opacity: 0.9; }
+    to { transform: translateY(-110vh); opacity: 0; }
+  }
+
+  /* 🔥 Lửa */
+  .flame {
+    position: absolute;
+    bottom: 6px; left: 50%;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: radial-gradient(circle at center, #fff7b3 0%, #ff9900 70%, #cc5500 100%);
+    animation: flicker 0.3s infinite alternate;
+  }
+  @keyframes flicker {
+    from { transform: translateX(-50%) scale(1); opacity: 1; }
+    to { transform: translateX(-50%) scale(1.2); opacity: 0.7; }
+  }
+
+  /* 💌 Hộp lời chúc */
+  .wish-box {
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255, 240, 180, 0.95);
+    border: 3px solid #ffd966;
+    box-shadow: 0 0 25px #ffeb8a;
+    border-radius: 15px;
+    padding: 25px 40px;
+    color: #222;
+    font-family: "Segoe Script", cursive;
+    font-size: 1.4em;
+    max-width: 80%;
+    text-align: center;
+    animation: fadein 0.3s ease-out, fadeout 4s ease forwards;
+    z-index: 9999;
+  }
+
+  .wish-text span {
+    opacity: 0;
+    animation: typein 0.04s forwards;
+  }
+  @keyframes typein { to { opacity: 1; } }
+  @keyframes fadein {
+    from { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+    to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  }
+  @keyframes fadeout {
+    0%,80% { opacity: 1; }
+    100% { opacity: 0; transform: translate(-50%, -60%) scale(1.05); }
+  }
+
+  /* 🎵 Nút nhạc */
+  #music-btn {
+    position: fixed;
+    bottom: 20px; right: 20px;
+    background: rgba(255, 215, 100, 0.8);
+    border: none; border-radius: 50%;
+    width: 60px; height: 60px;
+    font-size: 1.5em; color: #663300;
+    cursor: pointer;
+    box-shadow: 0 0 15px #ffd966;
+    transition: transform 0.3s;
+    z-index: 10000;
+  }
+  #music-btn:hover { transform: scale(1.1); }
+</style>
+</head>
+<body>
+
+<h1>🌕 Chào Mừng Trung Thu 🌕</h1>
+<p>Click vào những chiếc đèn lồng để nhận điều kỳ diệu nhé 💛</p>
+
+<div class="moon"></div>
+<div class="chang-e"></div>
+<div class="lantern1">🏮</div>
+<div class="lantern2">🏮</div>
+
+<button id="music-btn">🎵</button>
+<audio id="music" src="3mc.mp3" loop></audio>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const music = document.getElementById('music');
+  const musicBtn = document.getElementById('music-btn');
+  const wishes = [
+    "Chúc Hà My Trung Thu bên gia đình vui vẻ",
+    "Hạnh phúc bên em tròn đầy như trăng nay vậy",
+    "Em cười xinh lắm 💛",
+    "Vui là mình đã thắng 80 phần trăm rồi ! 🎋",
+    "20 phần trăm còn lại là nụ cười của em",
+    "Cười nhiều hơn, ước mơ cao hơn",
+    "Food tour đi nhé"
+  ];
+
+  let wishIndex = 0;
+
+  // 🔊 Nút nhạc
+  musicBtn.addEventListener('click', () => {
+    if (music.paused) { music.play(); musicBtn.textContent = "🔊"; }
+    else { music.pause(); musicBtn.textContent = "🎵"; }
+  });
+
+  // 🏮 Đèn cố định
+  document.querySelectorAll('.lantern1, .lantern2').forEach(lantern => {
+    lantern.addEventListener('click', () => {
+      lantern.classList.toggle('lit');
+      showWishBox();
+      if (music.paused) { music.play(); musicBtn.textContent = "🔊"; }
+    });
+  });
+
+  // 💌 Hiển thị lời chúc
+  function showWishBox() {
+    const text = wishes[wishIndex];
+    wishIndex = (wishIndex + 1) % wishes.length;
+
+    const box = document.createElement('div');
+    box.className = 'wish-box';
+    const inner = document.createElement('div');
+    inner.className = 'wish-text';
+    text.split('').forEach((char, i) => {
+      const span = document.createElement('span');
+      span.textContent = char;
+      span.style.animationDelay = `${i * 0.05}s`;
+      inner.appendChild(span);
+    });
+    box.appendChild(inner);
+    document.body.appendChild(box);
+    setTimeout(() => box.remove(), 4500);
+  }
+
+  // 🎐 Đèn trời (có thể click)
+  function createLantern(sizeRatio, appearInterval, count, duration, immediate = false) {
+    const create = () => {
+      for (let i = 0; i < count; i++) {
+        const lantern = document.createElement('div');
+        lantern.className = 'sky-lantern';
+        let w = window.innerWidth * sizeRatio;
+        let h = w * 1.5;
+        lantern.style.left = Math.random() * 100 + 'vw';
+        lantern.style.width = w + 'px';
+        lantern.style.height = h + 'px';
+        lantern.style.animationDuration = duration + 's';
+        
+        const flame = document.createElement('div');
+        flame.className = 'flame';
+        flame.style.width = (h / 5) + 'px';
+        flame.style.height = (h / 5) + 'px';
+        lantern.appendChild(flame);
+
+        // 💡 Thêm click cho đèn trời
+        lantern.addEventListener('click', () => {
+          showWishBox();
+          if (music.paused) { music.play(); musicBtn.textContent = "🔊"; }
+        });
+
+        document.body.appendChild(lantern);
+        setTimeout(() => lantern.remove(), duration * 1000);
+      }
+    };
+    if (immediate) create();
+    setInterval(create, appearInterval * 1000);
+  }
+
+  createLantern(1/8, 14, 1, 40);
+  createLantern(1/10, 12, 2, 38);
+  createLantern(1/12, 10, 1, 35);
+  createLantern(1/16, 10, 2, 33);
+  createLantern(1/20, 9, 3, 30, true);
+});
+</script>
+</body>
+</html>
